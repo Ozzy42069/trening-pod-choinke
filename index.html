@@ -230,7 +230,7 @@ P=P.filter(p=>p.y<innerHeight+40&&p.x>-40&&p.x<innerWidth+40);
 if(P.length||B.length)requestAnimationFrame(loop);else{run=false;fc.clearRect(0,0,innerWidth,innerHeight)}}
 document.querySelectorAll('.ball').forEach(el=>el.addEventListener('click',e=>{
 e.stopPropagation();const g=el.parentNode;if(g.classList.contains('gone'))return;
-const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,rad=r.width/2;
+const r=el.getBoundingClientRect(),dw=el.closest('.dec').getBoundingClientRect().width,rad=Math.max(18,dw*(el.getAttribute('r')==='46'?.165:.155));let cx=e.clientX,cy=e.clientY;if(!(cx||cy)){cx=r.left+r.width/2;cy=r.top+r.height/2}
 const gold=el.getAttribute('fill').includes('gb'),cols=gold?['#f3d98c','#d9b04f','#a07418','#fff3c4','#7a5510']:['#ff6b6b','#d0161d','#8e0a10','#ffb0a6','#5e0508'];
 B.push({x:cx,y:cy,r:rad,t:performance.now(),a:Math.random()*6,n:16,j:Array.from({length:16},()=>.7+Math.random()*.6)});
 for(let k=0;k<34;k++){const ang=Math.random()*Math.PI*2,sp=3+Math.random()*9,z=3+Math.random()*rad*.32;
