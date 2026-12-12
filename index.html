@@ -277,7 +277,7 @@ document.querySelectorAll('.leaf').forEach(lf=>{
   const W=decW(lf)*(+lf.getAttribute('width')/260),H=W*.34;
   const place=(x,y)=>{fly.style.transform=`translate(${x-W*.5}px,${y-H*.5}px) rotate(${ang}deg)`};
   const mv=ev=>{const now=performance.now(),dt=Math.max(8,now-lt);vx=(ev.clientX-lx)/dt*16;vy=(ev.clientY-ly)/dt*16;lx=ev.clientX;ly=ev.clientY;lt=now;
-   if(!fly&&Math.hypot(lx-sx,ly-sy)>14){fly=document.createElement('div');fly.className='fly';fly.style.width=W+'px';fly.style.height=H+'px';fly.innerHTML='<svg viewBox="0 0 100 40"><use href="#leaf"/></svg>';document.body.appendChild(fly);lf.classList.add('plucked');{const dec=lf.closest('.dec');if(!dec.querySelector('.leaf:not(.plucked)'))dropBerries(dec)}try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}
+   if(!fly&&Math.hypot(lx-sx,ly-sy)>14){fly=document.createElement('div');fly.className='fly';fly.style.width=W+'px';fly.style.height=H+'px';fly.innerHTML='<svg viewBox="0 0 100 40"><use href="#leaf"/></svg>';document.body.appendChild(fly);lf.classList.add('plucked');dropBerries(lf.closest('.dec'));try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}
    if(fly)place(lx,ly)};
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
    if(!fly)return;let x=lx,y=ly,va=(Math.random()-.5)*8+vx*.6;vy=Math.min(vy,2);
@@ -286,7 +286,7 @@ document.querySelectorAll('.leaf').forEach(lf=>{
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
  });
 });
-/* owoce spadają, gdy zaczyna się wyrywanie ostatniego listka w rogu */
+/* owoce spadają po wyrwaniu pierwszego listka w rogu */
 const dropBerries=dec=>{dec.querySelectorAll('.berry:not(.squashed)').forEach((br,k)=>{
  const r=br.getBoundingClientRect(),z=Math.max(10,r.width||decW(br)*.09);let x=r.left+r.width/2,y=r.top+r.height/2,vx=(Math.random()-.5)*3,vy=-1-Math.random()*2.5;
  const el=document.createElement('div');el.className='fly';el.style.width=z+'px';el.style.height=z+'px';el.innerHTML='<svg viewBox="0 0 20 20"><use href="#berry"/></svg>';
