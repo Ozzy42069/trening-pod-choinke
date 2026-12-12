@@ -34,7 +34,7 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(130% 1
 #lights{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
 .bulb{animation:tw 2.4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:4}
-.leaf,.berry{pointer-events:auto;cursor:grab;touch-action:none}
+.leaf{pointer-events:auto;cursor:grab;touch-action:none}
 .plucked,.squashed{visibility:hidden}
 .fly{position:fixed;left:0;top:0;z-index:8;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
 .fly svg{display:block;width:100%;height:100%;overflow:visible}
@@ -270,7 +270,7 @@ document.querySelectorAll('.leaf').forEach(lf=>{
   const W=decW(lf)*(+lf.getAttribute('width')/260),H=W*.34;
   const place=(x,y)=>{fly.style.transform=`translate(${x-W*.5}px,${y-H*.5}px) rotate(${ang}deg)`};
   const mv=ev=>{const now=performance.now(),dt=Math.max(8,now-lt);vx=(ev.clientX-lx)/dt*16;vy=(ev.clientY-ly)/dt*16;lx=ev.clientX;ly=ev.clientY;lt=now;
-   if(!fly&&Math.hypot(lx-sx,ly-sy)>14){fly=document.createElement('div');fly.className='fly';fly.style.width=W+'px';fly.style.height=H+'px';fly.innerHTML='<svg viewBox="0 0 100 40"><use href="#leaf"/></svg>';document.body.appendChild(fly);lf.classList.add('plucked');try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}
+   if(!fly&&Math.hypot(lx-sx,ly-sy)>14){fly=document.createElement('div');fly.className='fly';fly.style.width=W+'px';fly.style.height=H+'px';fly.innerHTML='<svg viewBox="0 0 100 40"><use href="#leaf"/></svg>';document.body.appendChild(fly);lf.classList.add('plucked');{const dec=lf.closest('.dec');if(!dec.querySelector('.leaf:not(.plucked)'))dropBerries(dec)}try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}
    if(fly)place(lx,ly)};
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
    if(!fly)return;let x=lx,y=ly,va=(Math.random()-.5)*8+vx*.6;vy=Math.min(vy,2);
@@ -279,26 +279,13 @@ document.querySelectorAll('.leaf').forEach(lf=>{
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
  });
 });
-/* owoce: zgnieć na kleks */
-const blob=(R)=>{const n=11,pts=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2,r=R*(.72+Math.random()*.45);pts.push([Math.cos(a)*r,Math.sin(a)*r])}
- let d='';for(let k=0;k<n;k++){const p=pts[k],q=pts[(k+1)%n],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;d+=(k?'':`M${mx.toFixed(1)} ${my.toFixed(1)}`);const r2=pts[(k+1)%n],nx=(r2[0]+pts[(k+2)%n][0])/2,ny=(r2[1]+pts[(k+2)%n][1])/2;d+=` Q${r2[0].toFixed(1)} ${r2[1].toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`}
- return d+'Z'};
-let sid=0;
-document.querySelectorAll('.berry').forEach(br=>{
- br.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
- br.addEventListener('pointerdown',e=>{
-  if(br.classList.contains('squashed'))return;e.preventDefault();e.stopPropagation();
-  const cx=e.clientX,cy=e.clientY,R=Math.max(14,decW(br)*.11),S=R*4,id='sg'+(++sid);
-  let drops='';for(let k=0;k<7;k++){const a=Math.random()*Math.PI*2,dd=R*(1.15+Math.random()*.7),rr=R*(.1+Math.random()*.16);drops+=`<circle cx="${(Math.cos(a)*dd).toFixed(1)}" cy="${(Math.sin(a)*dd).toFixed(1)}" r="${rr.toFixed(1)}" fill="url(#${id})"/>`}
-  const el=document.createElement('div');el.className='splat';el.style.cssText=`left:${cx-S/2}px;top:${cy-S/2}px;width:${S}px;height:${S}px`;
-  el.innerHTML=`<svg viewBox="${-S/2} ${-S/2} ${S} ${S}"><defs><radialGradient id="${id}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ff5b5b"/><stop offset=".45" stop-color="#c3101b"/><stop offset="1" stop-color="#5c0309"/></radialGradient></defs><path d="${blob(R)}" fill="url(#${id})"/>${drops}<ellipse cx="${(-R*.3).toFixed(1)}" cy="${(-R*.35).toFixed(1)}" rx="${(R*.28).toFixed(1)}" ry="${(R*.14).toFixed(1)}" fill="#fff" opacity=".5" transform="rotate(-30 ${(-R*.3).toFixed(1)} ${(-R*.35).toFixed(1)})"/></svg>`;
-  document.body.appendChild(el);setTimeout(()=>el.remove(),7700);br.classList.add('squashed');
-  for(let k=0;k<12;k++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*5,z=2+Math.random()*3;P.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,a:0,va:.2,c:['#d8141f','#ff5b5b','#8e0a10'][k%3],t0:performance.now(),v:[0,-z,z,z,-z,z]})}
-  try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}
-  if(!run){run=true;requestAnimationFrame(loop)}
- });
-});
-const resetGame=()=>{document.querySelectorAll('.gone').forEach(g=>{g.classList.remove('gone');g.classList.add('back-in')});document.querySelectorAll('.plucked,.squashed').forEach(x=>x.classList.remove('plucked','squashed'));document.querySelectorAll('.splat,.fly').forEach(x=>x.remove())};
+/* owoce spadają, gdy zaczyna się wyrywanie ostatniego listka w rogu */
+const dropBerries=dec=>{dec.querySelectorAll('.berry:not(.squashed)').forEach((br,k)=>{
+ const r=br.getBoundingClientRect(),z=Math.max(10,r.width||decW(br)*.09);let x=r.left+r.width/2,y=r.top+r.height/2,vx=(Math.random()-.5)*3,vy=-1-Math.random()*2.5;
+ const el=document.createElement('div');el.className='fly';el.style.width=z+'px';el.style.height=z+'px';el.innerHTML='<svg viewBox="0 0 20 20"><use href="#berry"/></svg>';
+ br.classList.add('squashed');
+ setTimeout(()=>{document.body.appendChild(el);(function f(){vy+=.45;x+=vx;y+=vy;el.style.transform=`translate(${x-z/2}px,${y-z/2}px)`;if(y<innerHeight+40)requestAnimationFrame(f);else el.remove()})()},k*70)})};
+const resetGame=()=>{document.querySelectorAll('.gone').forEach(g=>{g.classList.remove('gone');g.classList.add('back-in')});document.querySelectorAll('.plucked,.squashed').forEach(x=>x.classList.remove('plucked','squashed'));document.querySelectorAll('.fly').forEach(x=>x.remove())};
 window.__resetGame=resetGame;
 const c=document.getElementById('snow'),x=c.getContext('2d');let F=[];
 const rs=()=>{c.width=innerWidth;c.height=innerHeight;F=Array.from({length:Math.round(Math.min(110,innerWidth/7))},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.2+.6,s:Math.random()*.7+.35,p:Math.random()*6}));
