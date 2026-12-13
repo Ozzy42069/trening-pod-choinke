@@ -216,7 +216,7 @@ function result(){
   const sum=sel.length>1?`<div class="sum">${sel.map(c=>zl(PR[n][c])).join(' + ')} =</div>`:'';
   return `<div class="k">${rec?'Polecany pakiet':'Twój wybór'}${esc(ppl)}</div><div class="pk">${names[n]}</div><div class="ct">${esc(ct)}</div>
   <div class="hint">To nie to? Dopasuj sam, klikając ceny w tabeli.${rec?'':' <button class="undo" id="undo">↺ wróć do polecanego</button>'}</div>
-  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">cena regularna <s>${zl(reg)}</s></div><div class="save">Oszczędzasz ${zl(save)}</div>`:''}<div class="xmas">Cena świąteczna do 22 grudnia</div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie.</div><p class="why">${esc(who)} ${esc(goal)} ${esc(lvl)}</p>`}
+  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">cena regularna <s>${zl(reg)}</s></div><div class="save">Oszczędzasz ${zl(save)}</div>`:''}<div class="xmas">Cena świąteczna do 22 grudnia</div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie.</div>`}
  function pick(r,c){
   if(r!==S.n){S.n=r}
   else if(S.sel.includes(c)){if(S.sel.length>1)S.sel=S.sel.filter(x=>x!==c)}
