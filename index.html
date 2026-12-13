@@ -225,7 +225,9 @@ function boom(v){if(!(v>0))return '';const cx=180,cy=118;
  <text class="bo2" x="${cx}" y="${cy+36}" text-anchor="middle">${zl(v)}</text></svg></div>`}
 const END=Date.UTC(2026,11,22,22,59,59);
 function tick(){let t=Math.max(0,Math.floor((END-Date.now())/1000));const d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60,V={d,h,m,s:sc};
- document.querySelectorAll('.cd b[data-u]').forEach(b=>{const x=String(V[b.dataset.u]).padStart(2,'0');if(b.textContent!==x)b.textContent=x})}
+ document.querySelectorAll('.cd b[data-u]').forEach(b=>{const x=String(V[b.dataset.u]).padStart(2,'0');if(b.textContent!==x)b.textContent=x})
+ const F={d:['dzień','dni','dni'],h:['godzina','godziny','godzin'],m:['minuta','minuty','minut'],s:['sekunda','sekundy','sekund']},pf=n=>n===1?0:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?1:2;
+ document.querySelectorAll('.cd span[data-l]').forEach(sp=>{const k=sp.dataset.l,x=F[k][pf(V[k])];if(sp.textContent!==x)sp.textContent=x})}
 const cdTimer=setInterval(tick,1000);
 function saveBox(v){return `<div class="save2"><svg viewBox="0 0 300 104" role="img" aria-label="Oszczędzasz ${zl(v)}"><path id="arcG" d="M62 50 A92 24 0 0 1 238 50" fill="none"/><text class="sv1"><textPath href="#arcG" startOffset="50%" text-anchor="middle">OSZCZĘDZASZ</textPath></text><text class="sv2" x="150" y="92" text-anchor="middle">${zl(v)}</text></svg></div>`}
 function result(){
@@ -247,7 +249,7 @@ function result(){
   const sum=sel.length>1?`<div class="sum">${sel.map(c=>zl(PR[n][c])).join(' + ')} =</div>`:'';
   return `<div class="k">${rec?'Polecany pakiet':'Twój wybór'}${esc(ppl)}</div><div class="pk">${names[n]}</div><div class="ct">${esc(ct)}</div>
   <div class="hint">To nie to? Dopasuj sam, klikając ceny w tabeli.${rec?'':' <button class="undo" id="undo">↺ wróć do polecanego</button>'}</div>
-  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">cena regularna <s>${zl(reg)}</s></div>${saveBox(save)}`:''}<div class="xmas">Cena świąteczna do 23 grudnia</div><div class="cd" aria-live="off"><div><b data-u="d">00</b><span>dni</span></div><i>·</i><div><b data-u="h">00</b><span>godzin</span></div><i>·</i><div><b data-u="m">00</b><span>minut</span></div><i>·</i><div><b data-u="s">00</b><span>sekund</span></div></div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie.</div>`}
+  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">cena regularna <s>${zl(reg)}</s></div>${saveBox(save)}`:''}<div class="xmas">Cena świąteczna do 23 grudnia</div><div class="cd" aria-live="off"><div><b data-u="d">00</b><span data-l="d">dni</span></div><i>·</i><div><b data-u="h">00</b><span data-l="h">godzin</span></div><i>·</i><div><b data-u="m">00</b><span data-l="m">minut</span></div><i>·</i><div><b data-u="s">00</b><span data-l="s">sekund</span></div></div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie.</div>`}
  function pick(r,c){
   if(r!==S.n){S.n=r}
   else if(S.sel.includes(c)){if(S.sel.length>1)S.sel=S.sel.filter(x=>x!==c)}
