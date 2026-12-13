@@ -94,7 +94,7 @@ h1{font:400 clamp(44px,12vw,68px)/1.05 "Great Vibes",cursive;margin:0 0 14px;col
 .pc.pick-on td:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
 .hint{margin-top:10px;font:italic 500 16px "EB Garamond",serif;color:#6b4f22}
 .undo{display:block;margin:6px auto 0;background:none;border:0;color:var(--green);font:600 14px Cinzel,serif;cursor:pointer;text-decoration:underline;padding:6px}
-.meth{margin-top:6px;font:italic 500 16px "EB Garamond",serif;color:#6b4f22}
+.meth{margin-top:8px;text-wrap:pretty;line-height:1.4;font:italic 500 16px "EB Garamond",serif;color:#6b4f22}
 .boom{margin:0;width:100%;animation:boomPop .35s cubic-bezier(.3,1.6,.5,1)}
 .boom svg{display:block;width:100%;height:auto;overflow:visible}
 .bo1{font:700 21px Cinzel,serif;letter-spacing:.12em;fill:#1a1a1a}
@@ -249,7 +249,7 @@ function result(){
   const sum=sel.length>1?`<div class="sum">${sel.map(c=>zl(PR[n][c])).join(' + ')} =</div>`:'';
   return `<div class="k">${rec?'Polecany pakiet':'Twój wybór'}${esc(ppl)}</div><div class="pk">${names[n]}</div><div class="ct">${esc(ct)}</div>
   <div class="hint">To nie to? Dopasuj sam, klikając ceny w tabeli.${rec?'':' <button class="undo" id="undo">↺ wróć do polecanego</button>'}</div>
-  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">przy cenie regularnej za jedną osobę <s>${zl(reg)}</s></div>${saveBox(save)}`:''}<div class="xmas">Cena świąteczna do 23 grudnia</div><div class="cd" aria-live="off"><div><b data-u="d">00</b><span data-l="d">dni</span></div><i>·</i><div><b data-u="h">00</b><span data-l="h">godzin</span></div><i>·</i><div><b data-u="m">00</b><span data-l="m">minut</span></div><i>·</i><div><b data-u="s">00</b><span data-l="s">sekund</span></div></div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie.</div><div class="meth">Pamiętaj, by sprawdzić zasady vouchera i zbić bombki!</div>`}
+  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">przy cenie regularnej za jedną osobę <s>${zl(reg)}</s></div>${saveBox(save)}`:''}<div class="xmas">Cena świąteczna do 23 grudnia</div><div class="cd" aria-live="off"><div><b data-u="d">00</b><span data-l="d">dni</span></div><i>·</i><div><b data-u="h">00</b><span data-l="h">godzin</span></div><i>·</i><div><b data-u="m">00</b><span data-l="m">minut</span></div><i>·</i><div><b data-u="s">00</b><span data-l="s">sekund</span></div></div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie. Pamiętaj, by sprawdzić zasady vouchera i zbić bombki!</div>`}
  function pick(r,c){
   if(r!==S.n){S.n=r}
   else if(S.sel.includes(c)){if(S.sel.length>1)S.sel=S.sel.filter(x=>x!==c)}
