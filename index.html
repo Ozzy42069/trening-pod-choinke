@@ -108,6 +108,10 @@ h1{font:400 clamp(44px,12vw,68px)/1.05 "Great Vibes",cursive;margin:0 0 14px;col
 .cd b{font:700 clamp(30px,9vw,42px)/1 Cinzel,serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .cd span{margin-top:4px;font:600 10px Cinzel,serif;letter-spacing:.08em;color:#7a5a1c;text-transform:uppercase}
 .cd i{font:700 clamp(26px,7vw,34px)/1 Cinzel,serif;color:#b8913f;font-style:normal;padding:0 4px}
+.save2{display:block;width:min(230px,100%);margin:12px auto 0;background:var(--green);padding:4px 10px 2px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.save2 svg{display:block;width:100%;height:auto;overflow:visible}
+.sv1{font:700 17px Cinzel,serif;letter-spacing:.14em;fill:var(--gold)}
+.sv2{font:700 46px Cinzel,serif;fill:var(--gold)}
 .sum{font:600 15px Cinzel,serif;color:#5a3d10;margin-top:8px}
 .xmas{margin-top:10px;font:600 13px Cinzel,serif;letter-spacing:.05em;color:#7a5a1c}
 .deadline{margin:18px 0 0;font:600 15px Cinzel,serif;letter-spacing:.05em;color:var(--gold)}
@@ -223,6 +227,7 @@ const END=Date.UTC(2026,11,22,22,59,59);
 function tick(){let t=Math.max(0,Math.floor((END-Date.now())/1000));const d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60,V={d,h,m,s:sc};
  document.querySelectorAll('.cd b[data-u]').forEach(b=>{const x=String(V[b.dataset.u]).padStart(2,'0');if(b.textContent!==x)b.textContent=x})}
 const cdTimer=setInterval(tick,1000);
+function saveBox(v){return `<div class="save2"><svg viewBox="0 0 300 104" role="img" aria-label="Oszczędzasz ${zl(v)}"><path id="arcG" d="M62 50 A92 24 0 0 1 238 50" fill="none"/><text class="sv1"><textPath href="#arcG" startOffset="50%" text-anchor="middle">OSZCZĘDZASZ</textPath></text><text class="sv2" x="150" y="92" text-anchor="middle">${zl(v)}</text></svg></div>`}
 function result(){
  const indiv=A.lvl==='other'||A.goal==='other',names=['','SOLO','DUET','TRIO'],cols=[1,3,5];
  const who=A.who==='gift'?'Prezent, który zostaje na dłużej niż święta.':'Najlepszy prezent dla samego siebie.';
@@ -242,7 +247,7 @@ function result(){
   const sum=sel.length>1?`<div class="sum">${sel.map(c=>zl(PR[n][c])).join(' + ')} =</div>`:'';
   return `<div class="k">${rec?'Polecany pakiet':'Twój wybór'}${esc(ppl)}</div><div class="pk">${names[n]}</div><div class="ct">${esc(ct)}</div>
   <div class="hint">To nie to? Dopasuj sam, klikając ceny w tabeli.${rec?'':' <button class="undo" id="undo">↺ wróć do polecanego</button>'}</div>
-  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="row2"><div class="reg">cena regularna<br><s>${zl(reg)}</s></div>${boom(save)}</div>`:''}<div class="xmas">Cena świąteczna do 23 grudnia</div><div class="cd" aria-live="off"><div><b data-u="d">00</b><span>dni</span></div><i>·</i><div><b data-u="h">00</b><span>godzin</span></div><i>·</i><div><b data-u="m">00</b><span>minut</span></div><i>·</i><div><b data-u="s">00</b><span>sekund</span></div></div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie.</div>`}
+  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">cena regularna <s>${zl(reg)}</s></div>${saveBox(save)}`:''}<div class="xmas">Cena świąteczna do 23 grudnia</div><div class="cd" aria-live="off"><div><b data-u="d">00</b><span>dni</span></div><i>·</i><div><b data-u="h">00</b><span>godzin</span></div><i>·</i><div><b data-u="m">00</b><span>minut</span></div><i>·</i><div><b data-u="s">00</b><span>sekund</span></div></div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie.</div>`}
  function pick(r,c){
   if(r!==S.n){S.n=r}
   else if(S.sel.includes(c)){if(S.sel.length>1)S.sel=S.sel.filter(x=>x!==c)}
