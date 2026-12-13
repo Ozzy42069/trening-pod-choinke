@@ -94,6 +94,7 @@ h1{font:400 clamp(44px,12vw,68px)/1.05 "Great Vibes",cursive;margin:0 0 14px;col
 .pc.pick-on td:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
 .hint{margin-top:10px;font:italic 500 16px "EB Garamond",serif;color:#6b4f22}
 .undo{display:block;margin:6px auto 0;background:none;border:0;color:var(--green);font:600 14px Cinzel,serif;cursor:pointer;text-decoration:underline;padding:6px}
+.meth{margin-top:6px;font:italic 500 16px "EB Garamond",serif;color:#6b4f22}
 .sum{font:600 15px Cinzel,serif;color:#5a3d10;margin-top:8px}
 .xmas{margin-top:10px;font:600 13px Cinzel,serif;letter-spacing:.05em;color:#7a5a1c}
 .deadline{margin:18px 0 0;font:600 15px Cinzel,serif;letter-spacing:.05em;color:var(--gold)}
@@ -210,7 +211,7 @@ function result(){
   const sum=sel.length>1?`<div class="sum">${sel.map(c=>zl(PR[n][c])).join(' + ')} =</div>`:'';
   return `<div class="k">${rec?'Polecany pakiet':'Twój wybór'}${esc(ppl)}</div><div class="pk">${names[n]}</div><div class="ct">${esc(ct)}</div>
   <div class="hint">To nie to? Dopasuj sam, klikając ceny w tabeli.${rec?'':' <button class="undo" id="undo">↺ wróć do polecanego</button>'}</div>
-  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">cena regularna <s>${zl(reg)}</s></div><div class="save">Oszczędzasz ${zl(save)}</div>`:''}<div class="xmas">Cena świąteczna do 22 grudnia</div><p class="why">${esc(who)} ${esc(goal)} ${esc(lvl)}${esc(extra)}</p>`}
+  ${tbl}${sum}<div class="price">${zl(price)}</div>${save>0?`<div class="reg">cena regularna <s>${zl(reg)}</s></div><div class="save">Oszczędzasz ${zl(save)}</div>`:''}<div class="xmas">Cena świąteczna do 22 grudnia</div><div class="meth">Metody oraz cele uczestników treningów dobierane indywidualnie po kontakcie.</div><p class="why">${esc(who)} ${esc(goal)} ${esc(lvl)}</p>`}
  function pick(r,c){
   if(r!==S.n){S.n=r}
   else if(S.sel.includes(c)){if(S.sel.length>1)S.sel=S.sel.filter(x=>x!==c)}
