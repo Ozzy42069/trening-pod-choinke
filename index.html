@@ -102,6 +102,11 @@ h1{font:400 clamp(44px,12vw,68px)/1.05 "Great Vibes",cursive;margin:0 0 14px;col
 .rules h2{font:400 34px/1 "Great Vibes",cursive;color:var(--gold);margin:0 0 8px;text-align:center}
 .rules ul{margin:0;padding-left:20px}.rules li{margin:4px 0}.rules li::marker{color:var(--gold)}
 .contact{margin-top:22px;display:grid;gap:10px}
+.contact{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid rgba(232,203,133,.6)}
+.contact .ln{flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:12px 6px;min-height:78px;border:0;border-left:1px solid rgba(232,203,133,.45);font-size:12px}
+.contact .ln:first-child{border-left:0}
+.contact .ln span{font-size:15px;white-space:normal;overflow-wrap:normal;line-height:1.2}
+@media(max-width:420px){.contact .ln span{font-size:13.5px}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .ln.sm{justify-content:center;text-align:center;cursor:pointer;font-size:13px;line-height:1.25;color:var(--gold)}
 .rules[hidden]{display:none}
@@ -223,9 +228,9 @@ function result(){
  v.innerHTML=`<div class="bar"><i style="width:100%"></i></div><h2 class="q" style="margin-bottom:16px">Twój plan</h2>
  <div class="card" id="card"></div>
  <div class="contact">
-  <a class="ln main" href="tel:+48534298849">Zadzwoń <span>534 298 849</span></a>
+  <a class="ln main" href="tel:+48534298849">Telefon <span>534 298 849</span></a>
   <a class="ln" href="https://instagram.com/sochacki_oskar" target="_blank" rel="noopener">Instagram <span>@sochacki_oskar</span></a>
-  <a class="ln" href="mailto:oski.perso.1@gmail.com">E-mail <span>oski.perso.1@gmail.com</span></a>
+  <a class="ln" href="mailto:oski.perso.1@gmail.com">E-mail <span>oski.perso.1<wbr>@gmail.com</span></a>
  </div>
  <div class="two one"><button class="ln sm" id="bRules">Zobacz zasady vouchera</button></div>
  <div class="rules" id="pRules" hidden><h2>Zasady vouchera</h2><ul>
